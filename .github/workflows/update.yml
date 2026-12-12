@@ -1,0 +1,22 @@
+name: update
+on:
+  schedule:
+    - cron: '15 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  csv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh the CSV
+        run: |
+          curl -fsS --retry 5 --retry-delay 120 --retry-all-errors -o new.csv https://freelance.tg/zakazy/indeks/csv
+          head -1 new.csv | grep -q week_from
+          mv new.csv freelance-index.csv
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add freelance-index.csv
+          git diff --cached --quiet || git commit -m "data: new week"
+          git push
