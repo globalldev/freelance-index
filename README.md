@@ -3,7 +3,7 @@
 Сколько заказов для фрилансеров публикуют за неделю и какой у них бюджет - по ленте [freelance.tg](https://freelance.tg).
 Русскоязычные площадки и зарубежные биржи посчитаны отдельно.
 
-- Данные - [freelance-index.csv](freelance-index.csv), новая неделя добавляется по понедельникам
+- Данные - [freelance-index.csv](freelance-index.csv), новая неделя добавляется по понедельникам, в среду уточняется
 - Выводы и методика - https://freelance.tg/zakazy/indeks/
 - Лицензия CC BY 4.0 - используйте со ссылкой на https://freelance.tg/zakazy/indeks/
 
@@ -24,5 +24,6 @@
 
 Weekly number of freelance orders and their budgets, computed from the freelance.tg feed.
 Russian-language platforms (`ru`) and international marketplaces (`intl`) are counted separately.
-Data is in [freelance-index.csv](freelance-index.csv), updated every Monday.
+Data is in [freelance-index.csv](freelance-index.csv), updated every Monday and completed on Wednesday.
+Online page with a chart: https://globalldev.github.io/freelance-index/
 License CC BY 4.0, cite as: freelance.tg, "Freelance index", https://freelance.tg/zakazy/indeks/
