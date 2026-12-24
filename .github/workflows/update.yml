@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 jobs:
   csv:
     runs-on: ubuntu-latest
@@ -22,3 +23,6 @@ jobs:
           git add freelance-index.csv docs
           git diff --cached --quiet || git commit -m "data: new week"
           git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
