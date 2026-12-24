@@ -1,8 +1,8 @@
 name: update
 on:
   schedule:
-    # Wednesday completes the week: some platforms show their orders a day later.
-    - cron: '15 6 * * 1,3'
+    # The site closes a week on Tuesday: some platforms show their orders a day later.
+    - cron: '15 6 * * 2,4'
   workflow_dispatch:
 permissions:
   contents: write
